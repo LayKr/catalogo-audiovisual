@@ -64,5 +64,9 @@ class CatalogTests(TestCase):
         response=self.client.get('/demo/')
         self.assertEqual(response.status_code,200)
         self.assertIn(b'Ingresar al prototipo',b''.join(response.streaming_content))
+        theme=self.client.get('/demo/theme.css')
+        self.assertEqual(theme.status_code,200)
+        self.assertEqual(theme['Content-Type'],'text/css; charset=utf-8')
+        theme.close()
     def test_health(self):
         self.assertEqual(self.client.get('/healthz/').json(),{'status':'ok'})

@@ -58,6 +58,10 @@ def mobile_demo(request):
     return FileResponse((settings.BASE_DIR / 'docs' / 'index.html').open('rb'), content_type='text/html; charset=utf-8')
 
 
+def mobile_demo_theme(request):
+    return FileResponse((settings.BASE_DIR / 'docs' / 'theme.css').open('rb'), content_type='text/css; charset=utf-8')
+
+
 def health(request):
     from django.db import connection
     from django.db.utils import DatabaseError
