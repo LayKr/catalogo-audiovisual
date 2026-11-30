@@ -143,6 +143,10 @@ def run():
     assert request(client, "get", movie.image.url).status_code == 302
 
     client.force_login(admin)
+    assert request(
+        client, "get", reverse("movies_delete", args=[movie.pk])
+    ).status_code == 200
+    token = client.cookies["csrftoken"].value
     deleted = request(
         client,
         "post",
