@@ -15,6 +15,7 @@
 - `makemigrations --check --dry-run`: sin cambios.
 - Playwright/Chrome a 390 px: navegación móvil aprobada y sin errores JavaScript.
 - Rediseño del 30-11-2026: Chrome a 1440 × 1000 y 390 × 844, sin desbordamiento horizontal ni errores JavaScript.
+- Prototipo Pages unificado con la identidad visual de Ciné Archivo; flujo completo de 01 a 07 revalidado en Chrome.
 - Smoke de producción: CSRF, autenticación, permisos, CRUD, borrado protegido, búsqueda, filtro, paginación y privacidad de imágenes aprobados.
 - Persistencia tras reinicio: 1 usuario, 3 películas y 2 categorías.
 

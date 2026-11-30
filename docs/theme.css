@@ -1,0 +1,39 @@
+:root{color-scheme:dark;--ink:#f7f4ee;--muted:#aaa9b3;--canvas:#090b12;--surface:#11141e;--surface-2:#191d29;--line:#303443;--accent:#ff5c57;--gold:#f7b955}
+body{background:radial-gradient(circle at 50% -10%,#441822 0,transparent 28rem),var(--canvas);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{background:var(--canvas);box-shadow:0 0 80px rgb(0 0 0/.65);padding-bottom:88px}
+header{min-height:68px;background:rgb(9 11 18/.94);border-bottom:1px solid var(--line);padding:16px 20px}
+header strong{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+header strong::first-letter{color:var(--accent)}
+header span{color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+main{padding:24px 20px}
+h1,h2,.movie-title{font-family:Georgia,Cambria,"Times New Roman",serif;color:var(--ink)}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.02;letter-spacing:-.04em}
+h2,.movie-title{font-size:19px;line-height:1.15}
+p,small{color:var(--muted)}
+button,.button{background:var(--accent);color:#090b12;border:1px solid transparent;border-radius:999px;font-weight:800;box-shadow:0 10px 28px rgb(255 92 87/.18)}
+button.secondary{background:var(--surface-2);color:var(--ink);border-color:var(--line);box-shadow:none}
+button.danger{background:#ff6b78;color:#090b12}
+label{color:#d7d4d9}
+input,select,textarea{background:#0c0f17;color:var(--ink);border:1px solid #4a4f60;border-radius:12px}
+input::placeholder,textarea::placeholder{color:#777987}
+.hero{min-height:230px;background:linear-gradient(90deg,rgb(9 11 18/.9),rgb(9 11 18/.2)),linear-gradient(135deg,#4e1720 0 42%,#101d37 42% 67%,#6b2a2d 67%);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 22px 60px rgb(0 0 0/.35)}
+.hero p{color:#d1ccd0}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.18em}
+.poster{background:radial-gradient(circle at 72% 18%,rgb(255 92 87/.32),transparent 35%),linear-gradient(145deg,#242a3d,#0c0f17);border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+.poster:before{border-color:rgb(247 185 85/.35)}
+.poster.sea{background:radial-gradient(circle at 72% 18%,rgb(64 147 161/.3),transparent 35%),linear-gradient(145deg,#1b3142,#0c0f17)}
+.poster.rail{background:radial-gradient(circle at 72% 18%,rgb(171 100 78/.34),transparent 35%),linear-gradient(145deg,#35263d,#0c0f17)}
+button.movie{background:var(--surface);color:var(--ink);border-color:var(--line);border-radius:18px;padding:12px;box-shadow:none}
+.movie p{color:var(--muted)}
+.pill{background:rgb(255 92 87/.12);color:#ff817c;border:1px solid rgb(255 92 87/.28);border-radius:999px}
+.card{background:var(--surface);border-color:var(--line);border-radius:18px;box-shadow:0 16px 40px rgb(0 0 0/.18)}
+.loginLogo{background:var(--accent);color:#090b12;border-radius:50%;box-shadow:0 0 0 7px rgb(255 92 87/.12)}
+.demo{background:var(--surface-2);color:var(--muted);border:1px solid var(--line);border-radius:12px}
+.back{color:var(--gold);box-shadow:none}
+.chip{color:var(--accent)}
+.notice{background:rgb(56 133 99/.18);color:#8ee0b7;border:1px solid rgb(98 214 154/.3)}
+.nav{background:rgb(12 15 23/.96);border-color:var(--line);backdrop-filter:blur(16px)}
+.nav button{color:var(--muted);box-shadow:none}
+.nav button.active{color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#ffd166}
+@media (forced-colors:active){.hero,.card,button.movie,.poster{border:1px solid CanvasText}.nav button.active{outline:2px solid Highlight}}
