@@ -5,7 +5,8 @@
 - Repositorio público: https://github.com/LayKr/catalogo-audiovisual
 - Primer commit conservado: `8e7871d60238e09977f61f5adf23791b5729dad6`.
 - Demo estática: https://laykr.github.io/catalogo-audiovisual/ (HTTP 200).
-- Backend: `https://catalogo.datalynk.cl/`, desplegado y validado por HTTPS/SNI contra el VPS. La resolución DNS pública aún requiere crear el registro A `catalogo` en Cloudflare.
+- Backend: `https://catalogo.datalynk.cl/`, desplegado y validado públicamente por HTTPS mediante Cloudflare.
+- Mockups editables: https://www.figma.com/design/m6XeE7VeQJa9og5jpS8Kcm
 
 ## Pruebas
 
@@ -21,9 +22,9 @@
 
 ## CI y APK
 
-- Pruebas Django: https://github.com/LayKr/catalogo-audiovisual/actions/runs/46341085755
-- Compilación Android: https://github.com/LayKr/catalogo-audiovisual/actions/runs/46341085921
-- GitHub Pages: https://github.com/LayKr/catalogo-audiovisual/actions/runs/46341115307
+- Pruebas Django: https://github.com/LayKr/catalogo-audiovisual/actions/runs/46522588560
+- Compilación Android: https://github.com/LayKr/catalogo-audiovisual/actions/runs/46522588967
+- GitHub Pages: https://github.com/LayKr/catalogo-audiovisual/actions/runs/46522587022
 - Artefacto de CI: `catalogo-apk` (9.891 bytes; ID 15341403426).
 
 ## Operación y recuperación
@@ -45,3 +46,4 @@
 - `14_login_redisenado.png`: nuevo acceso de escritorio con identidad cinematográfica.
 - `15_catalogo_redisenado.png`: nuevo catálogo de escritorio con hero, filtros y tarjetas.
 - `16_catalogo_movil_redisenado.png`: adaptación móvil del nuevo catálogo.
+- `17_mockups_figma.png`: tablero editable de seis pantallas y sistema visual creado en Figma.

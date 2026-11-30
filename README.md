@@ -1,11 +1,17 @@
-# Ciné Catálogo | APTC106 – Semana 9
+# Ciné Archivo | APTC106 – Semana 9
 
 Modernización académica del ejemplo `simple-crud-django-master` (ZIP APTC106_s6_crud2.zip, Django 1.11.6) y del Catálogo audiovisual CRUD documentado en la Sumativa 2. Se conservan BaseName, Categories, Movies, sus campos y la relación película/categoría; se reorganizan los módulos en `catalogo` y `peliculas`. No se recibió la propuesta de semana 8; las mejoras se derivan de las conclusiones de semana 6 y deben contrastarse con ella antes de entregar.
 
 ## Qué incluye
 - Django 5.2, SQLite, autenticación, CRUD de películas y categorías, búsqueda, filtrado, paginación, permisos de escritura y carga de imágenes.
 - Prototipo móvil navegable sin persistencia (`docs/index.html`), con datos de ejemplo ficticios. El acceso, guardado y borrado son simulaciones. El APK envuelve esas vistas locales en un WebView Android sin conexión al backend.
-- Docker, GitHub Actions para pruebas Django y compilación de APK. No se ha ejecutado el backend ni compilado el APK en este entorno (dependencias/SDK no disponibles); la navegación web móvil sí fue comprobada con Chromium/Playwright.
+- Docker, GitHub Actions para pruebas Django y compilación de APK. El backend está desplegado por HTTPS; la navegación móvil, el contenedor de producción y el APK fueron validados.
+
+## Entregables publicados
+- Aplicación: https://catalogo.datalynk.cl/
+- Demo móvil: https://laykr.github.io/catalogo-audiovisual/
+- Mockups editables en Figma: https://www.figma.com/design/m6XeE7VeQJa9og5jpS8Kcm
+- Repositorio: https://github.com/LayKr/catalogo-audiovisual
 
 ## 1. Ejecutar la aplicación web local
 ```bash
