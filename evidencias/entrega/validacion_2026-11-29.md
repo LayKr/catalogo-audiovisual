@@ -14,6 +14,7 @@
 - `manage.py check`: sin problemas.
 - `makemigrations --check --dry-run`: sin cambios.
 - Playwright/Chrome a 390 px: navegación móvil aprobada y sin errores JavaScript.
+- Rediseño del 30-11-2026: Chrome a 1440 × 1000 y 390 × 844, sin desbordamiento horizontal ni errores JavaScript.
 - Smoke de producción: CSRF, autenticación, permisos, CRUD, borrado protegido, búsqueda, filtro, paginación y privacidad de imágenes aprobados.
 - Persistencia tras reinicio: 1 usuario, 3 películas y 2 categorías.
 
@@ -40,3 +41,6 @@
 - `11_healthz_cloud.png`: endpoint cloud saludable.
 - `12_login_cloud.png`: inicio de sesión del backend.
 - `13_catalogo_cloud.png`: catálogo autenticado con datos persistentes.
+- `14_login_redisenado.png`: nuevo acceso de escritorio con identidad cinematográfica.
+- `15_catalogo_redisenado.png`: nuevo catálogo de escritorio con hero, filtros y tarjetas.
+- `16_catalogo_movil_redisenado.png`: adaptación móvil del nuevo catálogo.

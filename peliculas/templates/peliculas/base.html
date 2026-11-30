@@ -1,1 +1,37 @@
-{% load static %}<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Catálogo audiovisual{% endblock %}</title><link rel="stylesheet" href="{% static 'peliculas/style.css' %}"></head><body><a class="skip-link" href="#contenido">Ir al contenido</a><header><a href="{% url 'movies' %}"><strong>◈ Catálogo audiovisual</strong></a><a href="{% url 'mobile_demo' %}">Demo móvil</a>{% if user.is_authenticated %}<nav aria-label="Principal"><a href="{% url 'movies' %}">Películas</a><a href="{% url 'categories' %}">Categorías</a><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit">Salir</button></form></nav>{% endif %}</header><main id="contenido">{% block content %}{% endblock %}</main></body></html>
+{% load static %}
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>{% block title %}Ciné Archivo{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'peliculas/style.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header">
+    <div class="header-shell">
+      <a class="brand" href="{% url 'movies' %}" aria-label="Ciné Archivo, inicio">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span><strong>Ciné Archivo</strong><small>Catálogo audiovisual</small></span>
+      </a>
+      {% if user.is_authenticated %}
+        <nav class="site-nav" aria-label="Principal">
+          <a href="{% url 'movies' %}" {% if request.resolver_match.url_name == 'movies' or request.resolver_match.url_name == 'detail' %}aria-current="page"{% endif %}>Películas</a>
+          <a href="{% url 'categories' %}" {% if 'categories' in request.resolver_match.url_name %}aria-current="page"{% endif %}>Categorías</a>
+          <a href="{% url 'mobile_demo' %}">Demo móvil</a>
+        </nav>
+        <div class="account-area">
+          <span class="user-chip" title="Sesión activa"><span aria-hidden="true">●</span> {{ user.username }}</span>
+          <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="button-quiet" type="submit">Salir</button></form>
+        </div>
+      {% else %}
+        <a class="button-quiet" href="{% url 'mobile_demo' %}">Ver demo</a>
+      {% endif %}
+    </div>
+  </header>
+  <main id="contenido" class="page-shell" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><span>Ciné Archivo</span><span>APTC106 · Gestión segura de catálogo</span></footer>
+</body>
+</html>

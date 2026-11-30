@@ -1,1 +1,9 @@
-{% extends 'peliculas/base.html' %}{% block title %}{{ movie.name }} | Catálogo audiovisual{% endblock %}{% block content %}<a href="{% url 'movies' %}">← Volver</a><section class="panel"><h1>{{ movie.name }}</h1>{% if movie.image %}<img src="{{ movie.image.url }}" alt="Afiche de {{ movie.name }}">{% endif %}<p>{{ movie.category }} · {{ movie.category.minimum_age }}+</p><p>{{ movie.release_date }}</p><p>{{ movie.description }}</p>{% if perms.peliculas.change_movies %}<a class="btn" href="{% url 'movies_edit' movie.pk %}">Editar</a>{% endif %}</section>{% endblock %}
+{% extends 'peliculas/base.html' %}
+{% block title %}{{ movie.name }} | Ciné Archivo{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'movies' %}">← Volver al catálogo</a>
+<article class="detail-layout">
+  <div class="detail-poster">{% if movie.image %}<img src="{{ movie.image.url }}" alt="Afiche de {{ movie.name }}" width="640" height="960">{% else %}<div class="poster-placeholder" aria-hidden="true"><span>{{ movie.name|slice:':1' }}</span><small>Ciné Archivo</small></div>{% endif %}</div>
+  <div class="detail-copy"><p class="eyebrow">{{ movie.category }} · {{ movie.category.minimum_age }}+</p><h1>{{ movie.name }}</h1><p class="release"><span>Fecha de estreno</span><time datetime="{{ movie.release_date|date:'Y-m-d' }}">{{ movie.release_date|date:'d/m/Y' }}</time></p><div class="synopsis"><h2>Sinopsis</h2><p>{{ movie.description }}</p></div><div class="action-row">{% if perms.peliculas.change_movies %}<a class="button-primary" href="{% url 'movies_edit' movie.pk %}">Editar película</a>{% endif %}{% if perms.peliculas.delete_movies %}<a class="button-danger-quiet" href="{% url 'movies_delete' movie.pk %}">Eliminar</a>{% endif %}</div></div>
+</article>
+{% endblock %}

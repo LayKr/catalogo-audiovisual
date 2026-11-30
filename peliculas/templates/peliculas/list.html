@@ -1,1 +1,43 @@
-{% extends 'peliculas/base.html' %}{% block title %}Películas | Catálogo audiovisual{% endblock %}{% block content %}<h1>Películas</h1><p>Consulta y administra el catálogo.</p><search><form class="filters" action="{% url 'movies' %}" method="get"><p><label for="id_q">Buscar película</label><input id="id_q" type="search" name="q" value="{{ q }}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></p><p><label for="id_category">Categoría</label><select id="id_category" name="category"><option value="">Todas</option>{% for c in categories %}<option value="{{ c.pk }}" {% if cat == c.pk|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></p><button type="submit">Buscar</button></form></search>{% if perms.peliculas.add_movies %}<a class="btn" href="{% url 'movies_new' %}">+ Nueva película</a>{% endif %}<div class="grid">{% for m in page %}<article>{% if m.image %}<img src="{{ m.image.url }}" alt="Afiche de {{ m.name }}">{% endif %}<h2><a href="{% url 'detail' m.pk %}">{{ m.name }}</a></h2><p>{{ m.category }} · {{ m.release_date|date:'d/m/Y' }}</p><p>{{ m.description|truncatechars:100 }}</p>{% if perms.peliculas.change_movies %}<a href="{% url 'movies_edit' m.pk %}">Editar</a>{% endif %} {% if perms.peliculas.delete_movies %}<a href="{% url 'movies_delete' m.pk %}">Eliminar</a>{% endif %}</article>{% empty %}<p>Sin resultados.</p>{% endfor %}</div><nav class="pagination" aria-label="Paginación">{% if page.has_previous %}<a href="?q={{ q|urlencode }}&category={{ cat|urlencode }}&page={{ page.previous_page_number }}">Anterior</a>{% endif %}<span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?q={{ q|urlencode }}&category={{ cat|urlencode }}&page={{ page.next_page_number }}">Siguiente</a>{% endif %}</nav>{% endblock %}
+{% extends 'peliculas/base.html' %}
+{% block title %}Películas | Ciné Archivo{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="page-title">
+  <div>
+    <p class="eyebrow">Colección privada</p>
+    <h1 id="page-title">Historias para volver a mirar.</h1>
+    <p class="hero-copy">Explora, filtra y administra tu archivo audiovisual desde un solo lugar.</p>
+  </div>
+  <dl class="hero-stat"><dt>Películas</dt><dd>{{ page.paginator.count|stringformat:'02d' }}</dd></dl>
+</section>
+<section class="catalog-toolbar" aria-labelledby="filters-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">Biblioteca</p><h2 id="filters-title">Tu catálogo</h2></div>
+    {% if perms.peliculas.add_movies %}<a class="button-primary" href="{% url 'movies_new' %}"><span aria-hidden="true">＋</span> Nueva película</a>{% endif %}
+  </div>
+  <search>
+    <form class="filters" action="{% url 'movies' %}" method="get">
+      <div class="field search-field">
+        <label for="id_q">Buscar película</label>
+        <div class="input-icon"><span aria-hidden="true">⌕</span><input id="id_q" type="search" name="q" value="{{ q }}" placeholder="Título o descripción" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></div>
+      </div>
+      <div class="field"><label for="id_category">Categoría</label><select id="id_category" name="category"><option value="">Todas las categorías</option>{% for c in categories %}<option value="{{ c.pk }}" {% if cat == c.pk|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+      <button class="button-secondary" type="submit">Aplicar filtros</button>
+      {% if q or cat %}<a class="clear-link" href="{% url 'movies' %}">Limpiar</a>{% endif %}
+    </form>
+  </search>
+</section>
+<ul class="movie-grid" role="list">
+  {% for m in page %}
+  <li><article class="movie-card">
+    <div class="poster-frame">{% if m.image %}<img src="{{ m.image.url }}" alt="Afiche de {{ m.name }}" loading="lazy" width="640" height="960">{% else %}<div class="poster-placeholder" aria-hidden="true"><span>{{ m.name|slice:':1' }}</span><small>Ciné Archivo</small></div>{% endif %}<span class="age-badge">{{ m.category.minimum_age }}+</span></div>
+    <div class="card-content">
+      <p class="card-meta"><span>{{ m.category }}</span><time datetime="{{ m.release_date|date:'Y-m-d' }}">{{ m.release_date|date:'Y' }}</time></p>
+      <h2><a class="card-link" href="{% url 'detail' m.pk %}">{{ m.name }}</a></h2>
+      <p class="card-description">{{ m.description|truncatechars:112 }}</p>
+      <footer class="card-actions"><a href="{% url 'detail' m.pk %}">Ver ficha <span aria-hidden="true">→</span></a>{% if perms.peliculas.change_movies %}<a href="{% url 'movies_edit' m.pk %}" aria-label="Editar {{ m.name }}">Editar</a>{% endif %}{% if perms.peliculas.delete_movies %}<a class="danger-link" href="{% url 'movies_delete' m.pk %}" aria-label="Eliminar {{ m.name }}">Eliminar</a>{% endif %}</footer>
+    </div>
+  </article></li>
+  {% empty %}<li class="empty-state"><span aria-hidden="true">◌</span><h2>Sin coincidencias</h2><p>Prueba otro título o quita los filtros.</p><a class="button-secondary" href="{% url 'movies' %}">Ver todo el catálogo</a></li>{% endfor %}
+</ul>
+{% if page.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Paginación"><div>{% if page.has_previous %}<a href="?q={{ q|urlencode }}&category={{ cat|urlencode }}&page={{ page.previous_page_number }}">← Anterior</a>{% else %}<span aria-hidden="true">← Anterior</span>{% endif %}</div><strong>Página {{ page.number }} <span>de {{ page.paginator.num_pages }}</span></strong><div>{% if page.has_next %}<a href="?q={{ q|urlencode }}&category={{ cat|urlencode }}&page={{ page.next_page_number }}">Siguiente →</a>{% else %}<span aria-hidden="true">Siguiente →</span>{% endif %}</div></nav>{% endif %}
+{% endblock %}
