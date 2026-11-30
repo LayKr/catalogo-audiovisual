@@ -1,0 +1,10 @@
+.git
+.env
+.venv
+*.sqlite3
+media
+staticfiles
+android
+docs
+.github
+__pycache__

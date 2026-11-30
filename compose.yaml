@@ -1,0 +1,9 @@
+services:
+  catalogo:
+    build: .
+    env_file: .env
+    ports: ["127.0.0.1:8085:8000"]
+    volumes: ["catalogo_data:/data"]
+    restart: unless-stopped
+volumes:
+  catalogo_data:

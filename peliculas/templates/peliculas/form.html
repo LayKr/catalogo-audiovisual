@@ -1,0 +1,1 @@
+{% extends 'peliculas/base.html' %}{% block content %}<section class="panel"><h1>{{ title }}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Guardar</button> <a href="{% url back %}">Cancelar</a></form></section>{% endblock %}

@@ -1,0 +1,1 @@
+Sintaxis Python: compilación estática satisfactoria (no equivale a pruebas Django).

@@ -1,0 +1,1 @@
+APROBADO: ingreso simulado, catálogo, búsqueda, filtro, detalle, edición simulada, confirmación/cancelación, categorías, creación simulada, cuenta y cierre de sesión. Sin errores JavaScript.

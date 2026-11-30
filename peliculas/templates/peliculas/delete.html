@@ -1,0 +1,1 @@
+{% extends 'peliculas/base.html' %}{% block content %}<section class="panel"><h1>Confirmar eliminación</h1><p>¿Eliminar {{ obj }}?</p><p>{{ error }}</p><form method="post">{% csrf_token %}<button>Eliminar</button> <a href="{% url back %}">Cancelar</a></form></section>{% endblock %}
