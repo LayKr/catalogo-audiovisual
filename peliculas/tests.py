@@ -1,4 +1,8 @@
-from django.test import TestCase
+from io import BytesIO
+from tempfile import TemporaryDirectory
+from PIL import Image
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import Client,TestCase,override_settings
 from django.contrib.auth.models import User
 from django.urls import reverse
 from .models import Movies,Categories
@@ -13,6 +17,10 @@ class CatalogTests(TestCase):
         self.client.force_login(self.reader); self.assertContains(self.client.get('/?q=Horizonte'),'Horizonte Azul'); self.assertNotContains(self.client.get('/?q=zzz'),'Horizonte Azul')
     def test_reader_cannot_edit(self):
         self.client.force_login(self.reader); self.assertEqual(self.client.get(reverse('movies_edit',args=[self.movie.pk])).status_code,403)
+    def test_reader_cannot_use_write_routes(self):
+        self.client.force_login(self.reader)
+        for name,args in [('movies_new',[]),('movies_delete',[self.movie.pk]),('categories_new',[]),('categories_edit',[self.cat.pk]),('categories_delete',[self.cat.pk])]:
+            self.assertEqual(self.client.get(reverse(name,args=args)).status_code,403)
     def test_movie_create(self):
         self.client.force_login(self.admin); self.assertEqual(self.client.post(reverse('movies_new'),{'name':'Viaje Estelar','description':'Espacio','release_date':'2026-09-18','category':self.cat.pk}).status_code,302); self.assertTrue(Movies.objects.filter(name='Viaje Estelar').exists())
     def test_movie_update(self):
@@ -30,6 +38,27 @@ class CatalogTests(TestCase):
     def test_pagination(self):
         for i in range(7): Movies.objects.create(name=f'Película {i}',description='Demo',release_date='2026-01-01',category=self.cat)
         self.client.force_login(self.reader); self.assertEqual(len(self.client.get('/').context['page'].object_list),6); self.assertEqual(len(self.client.get('/?page=2').context['page'].object_list),2)
+    def test_category_filter(self):
+        other=Categories.objects.create(name='Comedia',minimum_age=0)
+        Movies.objects.create(name='Risa',description='Demo',release_date='2026-01-01',category=other)
+        self.client.force_login(self.reader); response=self.client.get(f'/?category={self.cat.pk}')
+        self.assertContains(response,'Horizonte Azul'); self.assertNotContains(response,'Risa')
+    def test_mutation_requires_csrf(self):
+        client=Client(enforce_csrf_checks=True); client.force_login(self.admin)
+        response=client.post(reverse('movies_new'),{'name':'Sin token','description':'Demo','release_date':'2026-01-01','category':self.cat.pk})
+        self.assertEqual(response.status_code,403); self.assertFalse(Movies.objects.filter(name='Sin token').exists())
+    def test_image_upload_is_private_and_served_as_image(self):
+        image=BytesIO(); Image.new('RGB',(8,8),'blue').save(image,format='PNG')
+        upload=SimpleUploadedFile('poster.png',image.getvalue(),content_type='image/png')
+        with TemporaryDirectory() as media_root, override_settings(MEDIA_ROOT=media_root):
+            self.client.force_login(self.admin)
+            response=self.client.post(reverse('movies_new'),{'name':'Con imagen','description':'Demo','release_date':'2026-01-01','category':self.cat.pk,'image':upload})
+            self.assertEqual(response.status_code,302)
+            movie=Movies.objects.get(name='Con imagen'); media_url=movie.image.url
+            self.client.logout(); self.assertEqual(self.client.get(media_url).status_code,302)
+            self.client.force_login(self.reader); response=self.client.get(media_url)
+            self.assertEqual(response.status_code,200); self.assertEqual(response['Content-Type'],'image/png')
+            response.close()
 
     def test_mobile_demo_public(self):
         response=self.client.get('/demo/')

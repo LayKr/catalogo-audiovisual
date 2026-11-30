@@ -2,6 +2,8 @@
 .env
 .env.*
 .venv
+.codex-scratch
+.testdata*
 *.sqlite3
 media
 staticfiles

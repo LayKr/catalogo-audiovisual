@@ -1,1 +1,2 @@
 APROBADO: ingreso simulado, catálogo, búsqueda, filtro, detalle, edición simulada, confirmación/cancelación, categorías, creación simulada, cuenta y cierre de sesión. Sin errores JavaScript.
+Validado el 29-11-2026 con Playwright 1.65.2 y Google Chrome instalado, viewport 390 × 844 px, escala 2.
