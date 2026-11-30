@@ -1,9 +1,18 @@
+name: cine-catalogo
 services:
   catalogo:
     build: .
     env_file: .env
-    ports: ["127.0.0.1:8085:8000"]
+    ports: ["127.0.0.1:${CATALOGO_PORT:-8085}:8000"]
     volumes: ["catalogo_data:/data"]
     restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 volumes:
   catalogo_data:

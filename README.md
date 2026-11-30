@@ -38,8 +38,8 @@ GitHub Pages solo aloja contenido estático; para el backend se requiere ejecuta
 1. Clonar el repo en una carpeta dedicada, elegir un subdominio y configurar su DNS.
 2. `cp .env.example .env` y sustituir todos los valores; generar la clave con `python -c "import secrets; print(secrets.token_urlsafe(64))"`. No subir `.env`.
 3. `docker compose up -d --build` y `docker compose exec catalogo python manage.py createsuperuser`.
-4. Configurar el proxy HTTPS del subdominio apuntando a `127.0.0.1:8085` (comprobar puerto libre). En Nginx, en el bloque TLS del sitio: `location / { proxy_pass http://127.0.0.1:8085; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; client_max_body_size 6m; }`. El proxy debe sobrescribir el encabezado X-Forwarded-Proto; redirigir HTTP a HTTPS. Validar `nginx -t` antes de recargar. No exponer Gunicorn directamente.
-5. Verificar login, alta, consulta, modificación, borrado y persistencia tras reinicio. Comprobar `docker compose logs` y `docker compose exec catalogo python manage.py check --deploy`. El volumen `/data` guarda SQLite y archivos; respaldarlo. Para producción multiusuario, evaluar PostgreSQL, almacenamiento externo de medios, HSTS y estrategia de recuperación.
+4. Configurar el proxy HTTPS del subdominio apuntando a `127.0.0.1:8085` (comprobar puerto libre y ajustar CATALOGO_PORT en .env y el proxy si está ocupado). En Nginx, en el bloque TLS del sitio: `location / { proxy_pass http://127.0.0.1:8085; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; client_max_body_size 6m; }`. El proxy debe sobrescribir el encabezado X-Forwarded-Proto; redirigir HTTP a HTTPS. Validar `nginx -t` antes de recargar. No exponer Gunicorn directamente.
+5. Verificar login, alta, consulta, modificación, borrado y persistencia tras reinicio. Comprobar `docker compose logs` y `docker compose exec catalogo python manage.py check --deploy`. El volumen `/data` guarda SQLite y archivos; respaldarlo. La demo móvil está disponible en `/demo/` sin credenciales y `/healthz/` devuelve un estado mínimo de la base de datos. Para producción multiusuario, evaluar PostgreSQL, almacenamiento externo de medios, HSTS y estrategia de recuperación.
 6. Capturar pantalla del repositorio público, commit, resultados CI, ejecución cloud y APK instalado. Incorporar URLs y resultados reales al informe; no marcar como aprobadas las verificaciones pendientes.
 
 ## 4. Propuesta de integración móvil/web
@@ -47,3 +47,6 @@ En una etapa posterior, una API REST sobre Django expondrá `/api/v1/movies/`, `
 
 ## 5. Evidencias y pruebas
 `evidencias/` contiene capturas obtenidas en Chromium a 390 px de ancho, un script Playwright reproducible y el resultado real. Para repetir: instalar Playwright y Chromium, ejecutar `python evidencias/test_mobile.py` (ajustar ruta del navegador si es necesario). Las pruebas Django están preparadas en `peliculas/tests.py`; ejecutar localmente o en Actions. La compilación Android necesita SDK 35 y Gradle 8.9; se configuró CI para obtener APK.
+
+## Despliegue asistido
+Consultar `DEPLOY.md` para el procedimiento seguro en un VPS compartido. El APK es complementario; no es exigido explícitamente por la pauta.

@@ -52,3 +52,20 @@ def media(request,filename):
         if not content_type: raise Http404
         return FileResponse(open(path,'rb'),content_type=content_type)
     except (OSError,ValueError,SuspiciousFileOperation): raise Http404
+
+
+def mobile_demo(request):
+    return FileResponse((settings.BASE_DIR / 'docs' / 'index.html').open('rb'), content_type='text/html; charset=utf-8')
+
+
+def health(request):
+    from django.db import connection
+    from django.db.utils import DatabaseError
+    from django.http import JsonResponse
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT 1')
+            cursor.fetchone()
+    except DatabaseError:
+        return JsonResponse({'status':'unavailable'}, status=503)
+    return JsonResponse({'status':'ok'})

@@ -8,3 +8,10 @@ staticfiles/
 .gradle/
 **/build/
 local.properties
+
+.env.*
+!.env.example
+*.pem
+*.key
+*.bak
+backups/

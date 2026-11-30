@@ -30,3 +30,10 @@ class CatalogTests(TestCase):
     def test_pagination(self):
         for i in range(7): Movies.objects.create(name=f'Película {i}',description='Demo',release_date='2026-01-01',category=self.cat)
         self.client.force_login(self.reader); self.assertEqual(len(self.client.get('/').context['page'].object_list),6); self.assertEqual(len(self.client.get('/?page=2').context['page'].object_list),2)
+
+    def test_mobile_demo_public(self):
+        response=self.client.get('/demo/')
+        self.assertEqual(response.status_code,200)
+        self.assertIn(b'Ingresar al prototipo',b''.join(response.streaming_content))
+    def test_health(self):
+        self.assertEqual(self.client.get('/healthz/').json(),{'status':'ok'})

@@ -1,10 +1,11 @@
 .git
 .env
+.env.*
 .venv
 *.sqlite3
 media
 staticfiles
 android
-docs
 .github
+evidencias
 __pycache__
