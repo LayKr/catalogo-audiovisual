@@ -23,6 +23,8 @@ READER_NAME = "smoke_reader"
 
 def request(client, method, path, data=None, token=None):
     kwargs = {"secure": True, "HTTP_HOST": HOST}
+    if method == "post":
+        kwargs["HTTP_ORIGIN"] = f"https://{HOST}"
     if token:
         kwargs["HTTP_X_CSRFTOKEN"] = token
     if method == "get":
@@ -87,6 +89,8 @@ def run():
     )
     assert created.status_code == 302
     movie = Movies.objects.get(name=f"{MOVIE_PREFIX} 0")
+    image_name = movie.image.name
+    image_storage = movie.image.storage
 
     Movies.objects.bulk_create(
         [
@@ -145,6 +149,7 @@ def run():
     )
     assert deleted.status_code == 302
     assert not Movies.objects.filter(pk=movie.pk).exists()
+    image_storage.delete(image_name)
     deleted = request(
         client,
         "post",
