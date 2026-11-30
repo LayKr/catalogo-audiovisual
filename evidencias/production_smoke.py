@@ -5,6 +5,7 @@ elimina todos los datos y archivos temporales al terminar, incluso si falla.
 """
 
 from io import BytesIO
+import re
 
 from PIL import Image
 from django.contrib.auth import get_user_model
@@ -108,8 +109,9 @@ def run():
         client, "get", f"/?q={MOVIE_PREFIX.replace(' ', '+')}&page=2"
     )
     assert first_page.status_code == second_page.status_code == 200
-    assert first_page.content.count(MOVIE_PREFIX.encode()) == 6
-    assert second_page.content.count(MOVIE_PREFIX.encode()) == 1
+    title_pattern = rb">Smoke temporal [0-6]</a>"
+    assert len(re.findall(title_pattern, first_page.content)) == 6
+    assert len(re.findall(title_pattern, second_page.content)) == 1
     assert request(client, "get", f"/?category={category.pk}").status_code == 200
     assert request(client, "get", reverse("detail", args=[movie.pk])).status_code == 200
     image_response = request(client, "get", movie.image.url)
