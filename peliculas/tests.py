@@ -63,10 +63,15 @@ class CatalogTests(TestCase):
     def test_mobile_demo_public(self):
         response=self.client.get('/demo/')
         self.assertEqual(response.status_code,200)
-        self.assertIn(b'Ingresar al prototipo',b''.join(response.streaming_content))
+        self.assertIn(b'app.js',b''.join(response.streaming_content))
         theme=self.client.get('/demo/theme.css')
         self.assertEqual(theme.status_code,200)
         self.assertEqual(theme['Content-Type'],'text/css; charset=utf-8')
         theme.close()
+        script=self.client.get('/demo/app.js')
+        self.assertEqual(script.status_code,200)
+        self.assertEqual(script['Content-Type'],'text/javascript; charset=utf-8')
+        self.assertIn(b'Ingresar al cat',b''.join(script.streaming_content))
+        script.close()
     def test_health(self):
         self.assertEqual(self.client.get('/healthz/').json(),{'status':'ok'})

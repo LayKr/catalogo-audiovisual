@@ -61,6 +61,9 @@ def mobile_demo(request):
 def mobile_demo_theme(request):
     return FileResponse((settings.BASE_DIR / 'docs' / 'theme.css').open('rb'), content_type='text/css; charset=utf-8')
 
+def mobile_demo_script(request):
+    return FileResponse((settings.BASE_DIR / 'docs' / 'app.js').open('rb'), content_type='text/javascript; charset=utf-8')
+
 
 def health(request):
     from django.db import connection
