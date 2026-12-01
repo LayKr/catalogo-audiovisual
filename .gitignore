@@ -10,6 +10,7 @@ staticfiles/
 .gradle/
 **/build/
 local.properties
+node_modules/
 
 .env.*
 !.env.example

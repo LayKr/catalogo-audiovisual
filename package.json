@@ -1,0 +1,10 @@
+{
+  "name": "cine-archivo-pages-tests",
+  "private": true,
+  "scripts": {
+    "test:pages": "node evidencias/test_pages_demo.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}

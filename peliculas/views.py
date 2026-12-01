@@ -55,7 +55,7 @@ def media(request,filename):
 
 
 def mobile_demo(request):
-    return FileResponse((settings.BASE_DIR / 'docs' / 'index.html').open('rb'), content_type='text/html; charset=utf-8')
+    return FileResponse((settings.BASE_DIR / 'docs' / 'mobile-backend.html').open('rb'), content_type='text/html; charset=utf-8')
 
 
 def mobile_demo_theme(request):

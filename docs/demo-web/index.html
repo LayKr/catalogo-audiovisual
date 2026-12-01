@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Demostración web estática de Ciné Archivo con CRUD y persistencia local.">
+  <title>Demostración web | Ciné Archivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#vista-titulo">Ir al contenido</a>
+  <header class="site-header">
+    <div class="header-shell">
+      <a class="brand" href="../" aria-label="Ciné Archivo, volver a la presentación">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span><strong>Ciné Archivo</strong><small>Demostración web</small></span>
+      </a>
+      <nav id="main-nav" class="site-nav" aria-label="Principal" hidden>
+        <button type="button" data-action="go" data-view="catalog">Películas</button>
+        <button type="button" data-action="go" data-view="categories">Categorías</button>
+      </nav>
+      <div class="header-actions">
+        <span class="scope-badge"><span aria-hidden="true">●</span> Demo local</span>
+        <a class="button-quiet" href="https://catalogo.datalynk.cl/">Django real ↗</a>
+        <button id="logout-button" class="button-quiet" type="button" data-action="logout" hidden>Salir</button>
+      </div>
+    </div>
+  </header>
+  <div class="demo-notice" role="note">
+    <strong>Demostración estática:</strong> las operaciones se guardan únicamente en <code>localStorage</code> de este navegador. No usa ni modifica el backend Django.
+  </div>
+  <main id="app" class="page-shell"></main>
+  <footer class="site-footer"><span>Ciné Archivo</span><span>Datos ficticios · Sin credenciales reales</span></footer>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title" closedby="any">
+    <div class="warning-icon" aria-hidden="true">!</div>
+    <h1 id="delete-title">Confirmar eliminación</h1>
+    <p id="delete-message"></p>
+    <form class="dialog-actions" method="dialog">
+      <button class="button-danger" type="submit" value="delete">Eliminar</button>
+      <button class="button-secondary" type="submit" value="cancel" autofocus>Cancelar</button>
+    </form>
+  </dialog>
+  <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

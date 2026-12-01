@@ -1,0 +1,34 @@
+name: Validar demos de GitHub Pages
+
+on:
+  push:
+    paths:
+      - 'docs/**'
+      - 'evidencias/test_pages_demo.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/pages-demo.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'evidencias/test_pages_demo.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/pages-demo.yml'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 4173 --directory docs &
+          npm run test:pages

@@ -2,16 +2,77 @@
 <html lang="es-CL">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080a10">
-  <title>Ciné Archivo · Prototipo</title>
-  <link rel="stylesheet" href="theme.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Entrega académica APTC106: Ciné Archivo, catálogo audiovisual web, móvil y Django.">
+  <title>Ciné Archivo | Proyecto APTC106</title>
+  <link rel="stylesheet" href="project.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-title">Saltar al contenido</a>
-  <div id="app" class="app-shell"></div>
-  <dialog id="delete-dialog" aria-labelledby="delete-title" closedby="any"></dialog>
-  <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
-  <script src="app.js" defer></script>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Ciné Archivo, presentación del proyecto">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span><strong>Ciné Archivo</strong><small>APTC106 · Sumativa 3</small></span>
+    </a>
+    <nav aria-label="Accesos principales">
+      <a href="demo-web/">Demo web</a>
+      <a href="prototipo-movil/">Prototipo móvil</a>
+      <a href="https://catalogo.datalynk.cl/">Django cloud</a>
+    </nav>
+  </header>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow">Catálogo audiovisual · Entrega académica</p>
+        <h1 id="titulo" tabindex="-1">Un proyecto.<br>Tres formas de explorarlo.</h1>
+        <p class="lead">Revisa una demostración web persistente, el prototipo móvil y la aplicación Django real desde una portada pública, sin credenciales ni dependencias ocultas.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="demo-web/">Abrir demostración web <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="prototipo-movil/">Ver prototipo móvil</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="poster poster-one">C</div><div class="poster poster-two">A</div><div class="poster poster-three">V</div>
+      </div>
+    </section>
+    <section class="scope" aria-labelledby="alcance">
+      <div><p class="eyebrow">Alcance verificable</p><h2 id="alcance">Elige la experiencia</h2></div>
+      <p>Las tarjetas distinguen claramente la demostración estática de la aplicación conectada al backend.</p>
+    </section>
+    <div class="experience-grid">
+      <article class="experience-card featured">
+        <span class="status static">Demo estática</span>
+        <p class="card-kicker">GitHub Pages · localStorage</p>
+        <h2>Aplicación web demostrativa</h2>
+        <p>Login simulado, CRUD de películas, categorías, búsqueda, filtros y paginación. Los datos quedan solo en este navegador.</p>
+        <a class="card-link" href="demo-web/">Probar aplicación web <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="experience-card">
+        <span class="status static">Prototipo estático</span>
+        <p class="card-kicker">GitHub Pages · Vista móvil</p>
+        <h2>Prototipo móvil interactivo</h2>
+        <p>Recorrido visual responsive empaquetado también como APK Android. No modifica el backend.</p>
+        <a class="card-link" href="prototipo-movil/">Abrir prototipo móvil <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="experience-card">
+        <span class="status live">Backend real</span>
+        <p class="card-kicker">Django 5.2 · Cloud</p>
+        <h2>Aplicación desplegada</h2>
+        <p>Autenticación, permisos y persistencia real en Django. Esta experiencia puede solicitar una cuenta válida.</p>
+        <a class="card-link" href="https://catalogo.datalynk.cl/">Visitar Django cloud <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <section class="resources" aria-labelledby="recursos">
+      <div><p class="eyebrow">Evidencia y fuentes</p><h2 id="recursos">Recursos de la entrega</h2></div>
+      <ul role="list">
+        <li><a href="https://github.com/LayKr/catalogo-audiovisual"><span>Repositorio y código fuente</span><strong>GitHub ↗</strong></a></li>
+        <li><a href="https://www.figma.com/design/m6XeE7VeQJa9og5jpS8Kcm"><span>Mockups editables</span><strong>Figma ↗</strong></a></li>
+        <li><a href="downloads/cine-archivo-demo.apk" download><span>Aplicación Android</span><strong>Descargar APK ↓</strong></a></li>
+        <li><a href="https://github.com/LayKr/catalogo-audiovisual/actions"><span>Pruebas y compilaciones</span><strong>GitHub Actions ↗</strong></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><span>Ciné Archivo</span><span>Universidad Andrés Bello · APTC106 · 2026</span></footer>
 </body>
 </html>

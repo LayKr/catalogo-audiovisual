@@ -4,14 +4,30 @@ Modernización académica del ejemplo `simple-crud-django-master` (ZIP APTC106_s
 
 ## Qué incluye
 - Django 5.2, SQLite, autenticación, CRUD de películas y categorías, búsqueda, filtrado, paginación, permisos de escritura y carga de imágenes.
-- Prototipo móvil navegable sin persistencia (`docs/index.html`), con datos de ejemplo ficticios. El acceso, guardado y borrado son simulaciones. El APK envuelve esas vistas locales en un WebView Android sin conexión al backend.
-- Docker, GitHub Actions para pruebas Django y compilación de APK. El backend está desplegado por HTTPS; la navegación móvil, el contenedor de producción y el APK fueron validados.
+- Portada pública del proyecto en GitHub Pages (`docs/index.html`) que identifica el alcance de cada experiencia.
+- Demostración web estática (`docs/demo-web/`) con login simulado, CRUD completo, categorías, búsqueda, filtros, paginación y persistencia mediante `localStorage`.
+- Prototipo móvil navegable (`docs/prototipo-movil/`) con datos ficticios. El APK envuelve esas vistas locales en un WebView Android sin conexión al backend.
+- Docker y GitHub Actions para pruebas Django, prueba integral de las demos públicas y compilación de APK.
 
 ## Entregables publicados
-- Aplicación: https://catalogo.datalynk.cl/
-- Demo móvil: https://laykr.github.io/catalogo-audiovisual/
+- Presentación del proyecto: https://laykr.github.io/catalogo-audiovisual/
+- Demostración web estática: https://laykr.github.io/catalogo-audiovisual/demo-web/
+- Prototipo móvil interactivo: https://laykr.github.io/catalogo-audiovisual/prototipo-movil/
+- Aplicación Django real: https://catalogo.datalynk.cl/
 - Mockups editables en Figma: https://www.figma.com/design/m6XeE7VeQJa9og5jpS8Kcm
+- APK Android público: https://laykr.github.io/catalogo-audiovisual/downloads/cine-archivo-demo.apk
+- GitHub Actions: https://github.com/LayKr/catalogo-audiovisual/actions
 - Repositorio: https://github.com/LayKr/catalogo-audiovisual
+
+### Alcance de las versiones
+
+| Versión | Persistencia | Autenticación | Propósito |
+| --- | --- | --- | --- |
+| Demo web en Pages | `localStorage` del navegador | Simulada; acepta valores no vacíos | Revisar CRUD, búsqueda, filtros y paginación sin servidor |
+| Prototipo móvil | Estado temporal de la vista | Simulada | Revisar diseño y navegación móvil, también dentro del APK |
+| Django cloud | SQLite y volumen persistente del servidor | Django real con permisos | Validar la aplicación backend desplegada |
+
+Todos los datos incluidos en GitHub Pages son ficticios. Las demos estáticas no envían información al backend ni contienen secretos.
 
 ## 1. Ejecutar la aplicación web local
 ```bash
@@ -26,18 +42,18 @@ python manage.py runserver
 ```
 Entrar a http://127.0.0.1:8000/ con la cuenta creada. Añadir categorías y películas desde las pantallas o ejecutar `python manage.py seed_demo` para cargar tres registros ficticios. Para lectores, crear usuarios sin permisos de escritura en `/admin/`; para editores, asignar permisos `add`, `change`, `delete` de Movies y Categories en un grupo Django. No publicar contraseñas ni bases de datos. La eliminación de categorías vinculadas se rechaza (PROTECT). La paginación es de seis registros.
 
-## 2. Publicación GitHub y demo
-Crear un repositorio **público y vacío** llamado `catalogo-audiovisual` en GitHub (sin README inicial). Desde la carpeta extraída:
-```bash
-git init -b main
-git add .
-git commit -m "feat: propuesta semana 9 y prototipo movil"
-git remote add origin https://github.com/TU_USUARIO/catalogo-audiovisual.git
-git push -u origin main
-```
-Si se usa el historial local descargado por separado (`historial.bundle`), clonar el bundle en una carpeta nueva, eliminar el remote origin local y añadir la URL pública antes del push. No volver a inicializar si ya clonaste el bundle. GitHub solicitará autenticación mediante su mecanismo habitual; no compartir tokens.
+## 2. Publicación GitHub Pages y demos
 
-En Settings > Pages > Deploy from a branch > main > /docs > Save, publicar el prototipo. Copiar la URL que GitHub muestre. En Actions, revisar **Pruebas Django** y **Compilar APK de prototipo**. Descargar el artefacto `catalogo-apk`, extraer el APK e instalarlo en Android de prueba (permitir instalación desde esa fuente solo temporalmente). El APK debug es para demostración académica, no para producción. La versión HTML se puede abrir directamente en el navegador sin servidor. La selección de archivo en el formulario móvil es visual; el WebView no implementa un selector nativo.
+GitHub Pages publica la carpeta `/docs` de la rama `main`. La portada enlaza todas las experiencias sin requerir inicio de sesión. La demo web conserva sus cambios en el navegador; para volver a los datos ficticios originales, usar **Categorías > Restablecer datos ficticios**.
+
+Para probar localmente desde la raíz del repositorio:
+
+```bash
+python -m http.server 4173 --directory docs
+# abrir http://127.0.0.1:4173/
+```
+
+Las pruebas de navegación están en `evidencias/test_pages_demo.mjs`. Ejecutan login simulado, creación, edición, consulta y eliminación de películas; categorías; filtros; paginación; persistencia; portada y prototipo móvil. El workflow **Validar demos de GitHub Pages** las ejecuta en Chromium. El workflow **Compilar APK de prototipo** también conserva el artefacto `catalogo-apk`. El APK debug es para demostración académica, no para producción.
 
 ## 3. Despliegue cloud del backend (VPS Docker)
 GitHub Pages solo aloja contenido estático; para el backend se requiere ejecutar Django en un servicio de cómputo. En un VPS con Docker Compose y proxy HTTPS existente:
@@ -52,7 +68,7 @@ GitHub Pages solo aloja contenido estático; para el backend se requiere ejecuta
 En una etapa posterior, una API REST sobre Django expondrá `/api/v1/movies/`, `/api/v1/movies/{id}/` y `/api/v1/categories/`. GET para consultar; POST, PATCH y DELETE solo para usuarios autorizados. Autenticación con tokens de corta duración sobre HTTPS, validación de campos en servidor y códigos 401/403/404/400. La web usa las vistas MVT y el móvil consumiría JSON; ambos compartirían los modelos, permisos y persistencia. No existe API funcional en esta entrega; la navegación es el alcance móvil.
 
 ## 5. Evidencias y pruebas
-`evidencias/` contiene capturas obtenidas en Chromium a 390 px de ancho, un script Playwright reproducible y el resultado real. Para repetir: instalar Playwright y Chromium, ejecutar `python evidencias/test_mobile.py` (ajustar ruta del navegador si es necesario). Las pruebas Django están preparadas en `peliculas/tests.py`; ejecutar localmente o en Actions. La compilación Android necesita SDK 35 y Gradle 8.9; se configuró CI para obtener APK.
+`evidencias/` contiene capturas reales, scripts reproducibles y resultados de validación. Para la demo de Pages, ejecutar `npm install`, iniciar el servidor local indicado arriba y luego `npm run test:pages`. Para el prototipo móvil original, ejecutar `python evidencias/test_mobile.py` (ajustar la ruta del navegador si es necesario). Las pruebas Django están en `peliculas/tests.py`. La compilación Android necesita SDK 35 y Gradle 8.9.
 
 ## Despliegue asistido
 Consultar `DEPLOY.md` para el procedimiento seguro en un VPS compartido. El APK es complementario; no es exigido explícitamente por la pauta.
