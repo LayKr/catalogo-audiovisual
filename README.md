@@ -14,6 +14,7 @@ Modernización académica del ejemplo `simple-crud-django-master` (ZIP APTC106_s
 - Demostración web estática: https://laykr.github.io/catalogo-audiovisual/demo-web/
 - Prototipo móvil interactivo: https://laykr.github.io/catalogo-audiovisual/prototipo-movil/
 - Aplicación Django real: https://catalogo.datalynk.cl/
+- Galería pública de mockups: https://laykr.github.io/catalogo-audiovisual/mockups/
 - Mockups editables en Figma: https://www.figma.com/design/m6XeE7VeQJa9og5jpS8Kcm
 - APK Android público: https://laykr.github.io/catalogo-audiovisual/downloads/cine-archivo-demo.apk
 - GitHub Actions: https://github.com/LayKr/catalogo-audiovisual/actions

@@ -39,6 +39,13 @@ try {
     await capture('01_portada_proyecto.png');
   });
 
+  await check('Galería pública de mockups', async () => {
+    await page.goto(`${baseUrl}/mockups/`, { waitUntil: 'networkidle' });
+    await page.getByRole('heading', { name: 'Mockups del prototipo móvil' }).waitFor();
+    const images = await page.locator('.gallery img').count();
+    if (images !== 6) throw new Error(`Se esperaban 6 mockups y se encontraron ${images}.`);
+  });
+
   await check('Login simulado y catálogo', async () => {
     await page.goto(`${baseUrl}/demo-web/`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Ingresar al catálogo' }).click();
